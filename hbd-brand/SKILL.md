@@ -19,11 +19,6 @@ Alle generierten Dateien (Bilder, Scripts, Präsentationen, PDFs) müssen im **C
 | Generierte PDFs | `<content-dir>/` | `/project/docs/Report.pdf` |
 | Erstellte Scripts | `<content-dir>/` | `/project/docs/create_report.py` |
 
-## Erstellungs-Vermerk
-
-> **KI-Modell:** Qwen3.6-35B-A3B (GGUF, Q5_K_XL)
-> **Erstellungsdatum:** 29.06.2026
-
 ## Overview
 
 To access Here Be Dragons' official brand identity and style resources, use this skill.
@@ -414,3 +409,11 @@ if __name__ == "__main__":
 - **Mission**: A calm space for humans I trust at the frontier of AI
 - **Audience**: Builders, operators, founders, engineers, designers, creatives
 - **Values**: Clear minds, responsibility, humility, curiosity
+
+## Appendix
+
+### Erstellungs-Vermerk
+
+> **KI-Modell:** Qwen3.6-35B-A3B (GGUF, Q5_K_XL)
+> **Harness:** nous hermes, v0.17.0
+> **Erstellungsdatum:** 29.06.2026
