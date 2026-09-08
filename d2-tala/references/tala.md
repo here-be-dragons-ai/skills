@@ -40,6 +40,12 @@ Notes:
 
 - `near` with a *constant* (`top-center`, `bottom-left`, …) works on every engine;
   only object references are TALA-only.
+- `near: <object>` is placed *after* the main layout, so it does not participate
+  in it. For a small legend or note that is what you want; for a large node it
+  regularly lands far from its anchor and stretches the canvas — a wide callout
+  pushed one real diagram from 1220 px to 4724 px tall. When the "note" is big,
+  connect it with an ordinary edge instead (`target-arrowhead.shape: none` plus a
+  dashed stroke reads like an annotation) and let TALA place it.
 - `top` and `left` must be set together — one without the other is an error.
 - Grid diagrams (`grid-rows` / `grid-columns`) and sequence diagrams get their own
   dedicated layout in D2 regardless of the selected engine; TALA lays out everything
