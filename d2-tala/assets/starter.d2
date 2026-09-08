@@ -1,0 +1,74 @@
+# Starter architecture diagram — copy, rename, edit.
+# Render: scripts/d2-render.sh starter.d2
+
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme-id: 0
+    pad: 40
+    # Freeze the seed set once a layout you like has been found:
+    # data: {tala-seeds: [1; 2; 3]}
+  }
+  accent: "#3730A3"
+}
+
+classes: {
+  svc: {
+    style: {
+      fill: "#EEF2FF"
+      stroke: ${accent}
+      stroke-width: 2
+      border-radius: 6
+    }
+  }
+  store: {
+    shape: cylinder
+    style.fill: "#F5F3FF"
+  }
+  external: {
+    style: {
+      stroke-dash: 4
+      fill: "#FAFAFA"
+    }
+  }
+}
+
+direction: right
+
+user: Customer {shape: person}
+
+edge: Edge {
+  class: svc
+  cdn: CDN
+  gw: API Gateway {shape: hexagon}
+  cdn -> gw
+}
+
+platform: Platform {
+  direction: down          # per-container direction: TALA only
+  class: svc
+
+  api: Checkout API {class: svc}
+  worker: Settlement Worker {class: svc}
+  queue: Events {shape: queue}
+  db: Orders {class: store}
+
+  api -> queue: publish
+  queue -> worker: consume
+  api -> db: read/write
+  worker -> db: settle
+}
+
+psp: Payment Provider {class: external}
+
+user -> edge.cdn: https
+edge.gw -> platform.api: POST /checkout
+platform.worker -> psp: capture {style.animated: true}
+
+legend: |md
+  **Legend**
+  - solid: internal service
+  - dashed: third party
+| {
+  near: platform            # near an object: TALA only
+}
