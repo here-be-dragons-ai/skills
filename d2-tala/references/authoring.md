@@ -119,6 +119,14 @@ Globs apply attributes in bulk: `*.style.font-size: 14` (this level),
 `**.style.opacity: 0.95` (recursive), and filtered globs like
 `*: {&shape: cylinder; style.fill: "#eef"}`.
 
+`${...}` inside a *label* is also a substitution, so a diagram that documents
+shell or compose variables fails with `could not resolve variable "LLM_URL"`.
+Escape the dollar to print it literally:
+
+```d2
+cfg: "expands \${LLM_URL} at container start"
+```
+
 ## Imports
 
 ```d2
@@ -183,6 +191,15 @@ stack: "wingman-stack\n[Software System]\n\nTranslates the OpenResponses dialect
 ```
 
 Reserve `|md` for standalone note/legend shapes where the natural width is fine.
+
+## Glyphs
+
+The bundled Source Sans Pro covers the punctuation diagrams usually need —
+`→ ⇒ ⇄ • · — – ✓ ✗` all render as text. Two traps: a few codepoints (`↔`, `⚠`
+among them) are picked up by the emoji font and come out as colour emoji at the
+wrong size, and box-drawing characters (`┌─┐`) render incompletely. When a glyph
+looks wrong in the PNG, swap it for an ASCII equivalent or one from the list
+above rather than fighting it — or supply a full font with `--font-regular`.
 
 ## SQL tables and classes
 

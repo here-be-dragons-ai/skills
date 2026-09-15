@@ -71,14 +71,23 @@ legacy TALA plugin — the installer rejects `--tala` and it is not needed.
    `scripts/d2-render.sh --seeds 7,11,23 diagram.d2`
    When a seed set wins, freeze it in the source under
    `vars.d2-config.data.tala-seeds: [7; 11; 23]` (semicolons, not commas).
+   A pinned set **silently wins over `--seeds`**, so once you have frozen one, a
+   sweep against that file changes nothing — strip the pin from a scratch copy
+   while exploring, then write the winner back.
 2. **Fix the model, not the picture.** Group nodes that belong together into
    containers; a flat 40-node graph has no good layout. Remove edges that repeat
    what nesting already says.
-3. **Set direction**, globally or per container (`direction: right` inside a
-   container is TALA-only and very effective for pipelines inside a system view).
-4. **Use TALA's constraints** — `near: <other object>` for legends and side notes,
+3. **Set direction**, globally *and per container* (`direction` inside a container
+   is TALA-only). This is the strongest structural lever after nesting: flipping one
+   sub-container from `down` to `right` cut a real diagram from 3330 px to 1220 px
+   tall. A container full of peers — config files, sibling services — almost always
+   wants the opposite direction of its parent.
+4. **Use TALA's constraints** — `near: <other object>` for small legends and notes,
    `width`/`height` on containers, `top`/`left` to lock a node. Reach for these last;
-   each one is a hand-placed element that later edits have to maintain.
+   each one is a hand-placed element that later edits have to maintain. Note that
+   `near` runs after the main layout, so a *large* near-anchored node tends to land
+   far from its anchor — connect big annotations with an edge instead
+   (`references/tala.md`).
 
 Do not hand-edit the SVG. Do not switch engines to dodge a layout problem before
 step 1–3 have been tried.
@@ -108,6 +117,8 @@ step 1–3 have been tried.
 | `D2 object count exceeds limit 10000` / very slow render | Beyond TALA's engine limits (10k nodes, 50k edges, depth 256). Split the diagram or use layers. Raise `--timeout` for large but legal graphs. |
 | Output file missing after a "success" message | Multi-board source — look for the directory `<output>/index.svg`. |
 | Diagram is one huge horizontal strip | Missing containers; add nesting, then `direction`, then reseed. |
+| `could not resolve variable "FOO"` on a label that documents `${FOO}` | `${...}` is substitution syntax everywhere, labels included. Escape it: `"expands \${FOO}"`. |
+| A glyph renders as a colour emoji or a broken box | Font coverage. `→ ⇒ ⇄ • — ✓ ✗` are safe; `↔` and `⚠` become emoji, box-drawing characters break. |
 | A box is thousands of pixels wide | A `\|md` label — markdown does not wrap and `width` does not constrain it. Use a quoted label with `\n` breaks (`references/authoring.md`). |
 | Every connection renders dashed, every shape grey | Theme `303` ("C4") styles it that way by design, which destroys any solid-vs-dashed meaning. For C4 diagrams use theme `0` plus explicit fills (`#08427B` person, `#1168BD` system in scope, grey external). |
 
